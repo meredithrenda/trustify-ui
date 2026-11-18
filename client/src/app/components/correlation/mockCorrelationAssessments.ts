@@ -275,19 +275,7 @@ export const getMockCorrelationAssessment = (
   // Demo states for reviewers:
   // CVE-2024-0232 → Affected + conflict
   // CVE-2024-6119 → Affected
-  // CVE-2024-9680 → loading
   // CVE-2024-12747 → Failed
-  if (vulnerabilityId === "CVE-2024-9680") {
-    return {
-      verdict: "none",
-      matchConfidencePercent: 0,
-      hasConflict: false,
-      evidenceCount: 0,
-      evidence: [],
-      factors: [],
-      isLoading: true,
-    };
-  }
   if (vulnerabilityId === "CVE-2024-12747") {
     return {
       verdict: "none",

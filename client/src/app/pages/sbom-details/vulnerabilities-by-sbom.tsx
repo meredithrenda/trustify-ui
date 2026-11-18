@@ -544,19 +544,13 @@ export const VulnerabilitiesBySbom: React.FC<VulnerabilitiesBySbomProps> = ({
 													{...getTdProps({
 														columnKey: "correlation",
 														isCompoundExpandToggle:
-															!correlationAssessment.isLoading &&
 															!correlationAssessment.isFailed &&
 															correlationAssessment.verdict !== "none",
 														item: item,
 														rowIndex,
 													})}
 												>
-													{correlationAssessment.isLoading ? (
-														<Skeleton
-															width="5rem"
-															screenreaderText="Loading correlation"
-														/>
-													) : correlationAssessment.isFailed ? (
+													{correlationAssessment.isFailed ? (
 														<CorrelationFailedInfo
 															message={
 																correlationAssessment.failureMessage

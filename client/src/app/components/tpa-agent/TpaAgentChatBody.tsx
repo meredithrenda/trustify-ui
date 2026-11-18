@@ -3,13 +3,14 @@ import React from "react";
 import {
   Chatbot,
   ChatbotContent,
+  ChatbotConversationHistoryNav,
   ChatbotDisplayMode,
   ChatbotFooter,
   ChatbotFootnote,
   ChatbotHeader,
   ChatbotHeaderActions,
   ChatbotHeaderMain,
-  ChatbotHeaderNewChatButton,
+  ChatbotHeaderMenu,
   Message,
   MessageBar,
   MessageBox,
@@ -53,12 +54,16 @@ export const TpaAgentChatBody: React.FC<TpaAgentChatBodyProps> = ({
 }) => {
   const {
     announcement,
+    chatHistory,
     contextFocus,
     displayMode: launcherDisplayMode,
+    isChatHistoryOpen,
     isSendButtonDisabled,
     messages,
     scrollToBottomRef,
+    selectChat,
     sendMessage,
+    setIsChatHistoryOpen,
     startNewChat,
     usePageContext,
   } = useTpaAgent();
@@ -74,6 +79,11 @@ export const TpaAgentChatBody: React.FC<TpaAgentChatBodyProps> = ({
 
   const welcomePromptSource =
     welcomePromptsProp ?? TPA_AGENT_POPUP_WELCOME_PROMPTS;
+  const [historyFilter, setHistoryFilter] = React.useState("");
+
+  const visibleChatHistory = chatHistory.filter((conversation) =>
+    conversation.title.toLowerCase().includes(historyFilter.toLowerCase()),
+  );
 
   const welcomePrompts: TpaAgentWelcomePromptItem[] = React.useMemo(() => {
     if (contextFocus?.suggestedPrompt) {
@@ -101,17 +111,40 @@ export const TpaAgentChatBody: React.FC<TpaAgentChatBodyProps> = ({
       isCompact={false}
       isVisible={isVisible}
     >
+      <ChatbotConversationHistoryNav
+        conversations={visibleChatHistory.map((conversation) => ({
+          id: conversation.id,
+          text: conversation.title,
+        }))}
+        displayMode={activeDisplayMode}
+        handleTextInputChange={setHistoryFilter}
+        isCompact={useCompactInputChrome}
+        isDrawerOpen={isChatHistoryOpen}
+        newChatButtonProps={{
+          isDisabled: messages.length === 0 && chatHistory.length === 0,
+        }}
+        onDrawerToggle={() => setIsChatHistoryOpen(!isChatHistoryOpen)}
+        onNewChat={() => {
+          startNewChat();
+          setIsChatHistoryOpen(false);
+        }}
+        onSelectActiveItem={(_event, itemId) => {
+          if (typeof itemId === "string") {
+            selectChat(itemId);
+            setIsChatHistoryOpen(false);
+          }
+        }}
+        searchInputPlaceholder="Search previous conversations..."
+        setIsDrawerOpen={setIsChatHistoryOpen}
+        drawerContent={
+          <>
       {showHeader ? (
         <ChatbotHeader>
           <ChatbotHeaderMain>
-            <ChatbotHeaderNewChatButton
+            <ChatbotHeaderMenu
+              aria-expanded={isChatHistoryOpen}
               isCompact
-              isDisabled={
-                messages.length === 0 && !contextFocus && !usePageContext
-              }
-              menuAriaLabel="Start a new chat"
-              onClick={startNewChat}
-              tooltipContent="New chat"
+              onMenuToggle={() => setIsChatHistoryOpen(!isChatHistoryOpen)}
             />
           </ChatbotHeaderMain>
           <ChatbotHeaderActions>
@@ -163,6 +196,9 @@ export const TpaAgentChatBody: React.FC<TpaAgentChatBodyProps> = ({
         </div>
         <ChatbotFootnote {...TPA_AGENT_FOOTNOTE} />
       </ChatbotFooter>
+          </>
+        }
+      />
     </Chatbot>
   );
 };

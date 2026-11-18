@@ -33,42 +33,42 @@ export const DefaultLayout: React.FC<DefaultLayoutProps> = ({ children }) => {
   );
 
   const page = (
-    <Page
-      masthead={<HeaderApp />}
-      sidebar={<SidebarApp />}
-      isManagedSidebar
-      skipToContent={PageSkipToContent}
-      mainContainerId={pageId}
-    >
-      {areMutationsDisabled ? (
-        <Banner
-          isSticky
-          status="info"
-          screenReaderText="Info banner: application is in read-only mode"
-        >
-          <Flex
-            justifyContent={{ default: "justifyContentCenter" }}
-            alignItems={{ default: "alignItemsCenter" }}
-            gap={{ default: "gapSm" }}
+    <TpaAgentProvider>
+      <Page
+        masthead={<HeaderApp />}
+        sidebar={<SidebarApp />}
+        isManagedSidebar
+        skipToContent={PageSkipToContent}
+        mainContainerId={pageId}
+      >
+        {areMutationsDisabled ? (
+          <Banner
+            isSticky
+            status="info"
+            screenReaderText="Info banner: application is in read-only mode"
           >
-            <FlexItem>
-              <InfoCircleIcon />
-            </FlexItem>
-            <FlexItem>
-              This instance is running in read-only mode. Uploads, imports, and
-              other modifications are disabled.
-            </FlexItem>
-          </Flex>
-        </Banner>
-      ) : null}
-      <TpaAgentProvider>
+            <Flex
+              justifyContent={{ default: "justifyContentCenter" }}
+              alignItems={{ default: "alignItemsCenter" }}
+              gap={{ default: "gapSm" }}
+            >
+              <FlexItem>
+                <InfoCircleIcon />
+              </FlexItem>
+              <FlexItem>
+                This instance is running in read-only mode. Uploads, imports,
+                and other modifications are disabled.
+              </FlexItem>
+            </Flex>
+          </Banner>
+        ) : null}
         <PageContentWithDrawerProvider>
           {children}
           <Notifications />
           <TpaAgentLauncher />
         </PageContentWithDrawerProvider>
-      </TpaAgentProvider>
-    </Page>
+      </Page>
+    </TpaAgentProvider>
   );
 
   if (!isWorkflowToursEnabled()) {

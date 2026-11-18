@@ -6,6 +6,7 @@ import { useNavigate } from "react-router-dom";
 import {
   Avatar,
   Brand,
+  Button,
   Divider,
   Dropdown,
   DropdownItem,
@@ -35,12 +36,14 @@ import BarsIcon from "@patternfly/react-icons/dist/esm/icons/bars-icon";
 import ExternalLinkAltIcon from "@patternfly/react-icons/dist/esm/icons/external-link-alt-icon";
 
 import { isAuthRequired } from "@app/Constants";
+import { TpaAgentMastheadToggle } from "@app/components/tpa-agent";
 import getBranding from "@app/hooks/useBranding";
 import { oidcSignoutArgs } from "@app/oidc";
 
 import imgAvatar from "../images/avatar.svg";
 import { AboutApp } from "./about";
 import { AppearanceSelector } from "./felt-theme";
+import "./header.css";
 
 export const HeaderApp: React.FC = () => {
   return isAuthRequired ? <HeaderWithAuth /> : <HeaderWithoutAuth />;
@@ -136,14 +139,18 @@ const HeaderAppInner: React.FC<IHeaderAppInnerProps> = ({ auth }) => {
               {/* toolbar items to always show */}
               <ToolbarGroup
                 aria-label="header-toolbar-tasks"
-                variant="action-group-plain"
+                variant="action-group"
                 align={{ default: "alignEnd" }}
-              />
+              >
+                <ToolbarItem>
+                  <TpaAgentMastheadToggle />
+                </ToolbarItem>
+              </ToolbarGroup>
 
               {/* toolbar items to show at desktop sizes */}
               <ToolbarGroup
                 aria-label="header-toolbar-desktop"
-                variant="action-group-plain"
+                variant="action-group"
                 gap={{ default: "gapNone", md: "gapMd" }}
                 visibility={{
                   default: "hidden",
@@ -161,16 +168,16 @@ const HeaderAppInner: React.FC<IHeaderAppInnerProps> = ({ auth }) => {
                       setIsHelpDropdownOpen(isOpen)
                     }
                     popperProps={{ position: "right" }}
-                    toggle={(toggleRef: React.Ref<MenuToggleElement>) => (
-                      <MenuToggle
+                    toggle={(toggleRef) => (
+                      <Button
                         ref={toggleRef}
                         onClick={onHelpDropdownToggle}
-                        isExpanded={isHelpDropdownOpen}
-                        variant="plain"
+                        aria-expanded={isHelpDropdownOpen}
                         aria-label="About"
-                      >
-                        <HelpIcon />
-                      </MenuToggle>
+                        className="masthead-control-button"
+                        icon={<HelpIcon />}
+                        variant="control"
+                      />
                     )}
                   >
                     <DropdownList>
@@ -205,7 +212,7 @@ const HeaderAppInner: React.FC<IHeaderAppInnerProps> = ({ auth }) => {
               {/* toolbar items to show at mobile sizes */}
               <ToolbarGroup
                 aria-label="header-toolbar-mobile"
-                variant="action-group-plain"
+                variant="action-group"
                 gap={{ default: "gapNone", md: "gapMd" }}
                 visibility={{ lg: "hidden" }}
               >
@@ -220,16 +227,16 @@ const HeaderAppInner: React.FC<IHeaderAppInnerProps> = ({ auth }) => {
                       setIsKebabDropdownOpen(isOpen)
                     }
                     popperProps={{ position: "right" }}
-                    toggle={(toggleRef: React.Ref<MenuToggleElement>) => (
-                      <MenuToggle
+                    toggle={(toggleRef) => (
+                      <Button
                         ref={toggleRef}
                         onClick={onKebabDropdownToggle}
-                        isExpanded={isKebabDropdownOpen}
-                        variant="plain"
+                        aria-expanded={isKebabDropdownOpen}
                         aria-label="About"
-                      >
-                        <EllipsisVIcon />
-                      </MenuToggle>
+                        className="masthead-control-button"
+                        icon={<EllipsisVIcon />}
+                        variant="control"
+                      />
                     )}
                   >
                     <DropdownList>

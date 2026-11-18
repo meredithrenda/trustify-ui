@@ -80,8 +80,6 @@ export type CorrelationAssessment = {
   evidence: CorrelationEvidenceDetail[];
   /** Factor breakdown aligned with eng confidence model (prototype mock). */
   factors: CorrelationConfidenceFactor[];
-  /** True while correlation for this row is still resolving (prototype). */
-  isLoading?: boolean;
   /** True when correlation failed for this row (prototype). */
   isFailed?: boolean;
   /** Optional failure reason for the info popover. */

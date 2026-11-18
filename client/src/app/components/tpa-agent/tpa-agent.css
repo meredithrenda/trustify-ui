@@ -74,6 +74,48 @@
   flex-shrink: 0;
 }
 
+/* Home keeps conversations dense so a response does not overwhelm the page. */
+.tpa-agent-chat:not(.tpa-agent-chat--popup) .pf-chatbot__messagebox {
+  padding: var(--pf-t--global--spacer--md);
+}
+
+.tpa-agent-chat:not(.tpa-agent-chat--popup) .pf-chatbot__message {
+  gap: var(--pf-t--global--spacer--md);
+  padding-bottom: var(--pf-t--global--spacer--md);
+}
+
+.tpa-agent-chat:not(.tpa-agent-chat--popup)
+  .pf-chatbot__message-avatar.pf-chatbot__message-avatar--round.pf-v6-c-avatar:not(
+    .pf-m-xl,
+    .pf-m-lg,
+    .pf-m-md,
+    .pf-m-sm
+  ) {
+  --pf-v6-c-avatar--Width: 2rem;
+  --pf-v6-c-avatar--Height: 2rem;
+}
+
+.tpa-agent-chat:not(.tpa-agent-chat--popup)
+  .pf-chatbot__message--bot
+  .pf-chatbot__message-avatar.pf-v6-c-avatar
+  img {
+  width: 2rem;
+  height: 2rem;
+}
+
+.tpa-agent-chat:not(.tpa-agent-chat--popup)
+  .pf-chatbot__message--bot
+  .pf-chatbot__message-name {
+  font-size: var(--pf-t--global--font--size--body--default);
+}
+
+.tpa-agent-chat:not(.tpa-agent-chat--popup) .pf-chatbot__message-text,
+.tpa-agent-chat:not(.tpa-agent-chat--popup)
+  .pf-chatbot__message-text
+  .pf-v6-c-content {
+  font-size: var(--pf-t--global--font--size--body--default);
+}
+
 .tpa-agent-chat .pf-chatbot__footer,
 .tpa-agent-chat .pf-chatbot__footer.pf-m-primary {
   background-color: var(--pf-t--global--background--color--primary--default);
@@ -103,48 +145,28 @@
   display: none;
 }
 
-/* Grey prompt bubble — border on the element (PF ::after sits inset and leaves a gap) */
+/* Compact PatternFly composer with a right-aligned attachment action. */
 .tpa-agent-chat .tpa-agent-message-bar.pf-chatbot__message-bar,
 .tpa-agent-chat .tpa-agent-message-bar.pf-chatbot__message-bar.pf-m-multiline {
   box-sizing: border-box;
   width: 100%;
   min-height: 3.5rem;
-  background-color: var(--pf-t--global--background--color--secondary--default);
+  background-color: var(--pf-t--global--background--color--primary--default);
   border: var(--pf-t--global--border--width--control--default) solid
     var(--pf-t--global--border--color--default);
-  /* Keep pill radius when focused/typing (PF multiline shrinks to small radius) */
-  border-radius: calc(var(--pf-t--global--border--radius--medium) * 2);
-  /* Color only on hover/focus — thicker PF borders shift the layout */
-  transition: border-color var(--pf-t--global--motion--timing-function--accelerate)
-    var(--pf-t--global--motion--duration--sm);
+  border-radius: var(--pf-t--global--border--radius--pill);
 }
 
 .tpa-agent-chat .tpa-agent-message-bar.pf-chatbot__message-bar::after {
   display: none;
 }
 
-.tpa-agent-chat .tpa-agent-message-bar.pf-chatbot__message-bar:hover {
-  border-color: var(--pf-t--global--border--color--default);
-}
-
-.tpa-agent-chat .tpa-agent-message-bar.pf-chatbot__message-bar:focus-within {
-  border-color: var(--pf-t--global--color--brand--default);
-}
-
-/* Match icon row padding (compact actions use sm block padding) */
-.tpa-agent-chat.pf-m-compact .tpa-agent-message-bar .pf-chatbot__message-bar-input,
-.tpa-agent-chat .tpa-agent-message-bar .pf-chatbot__message-bar-input.pf-m-compact {
+.tpa-agent-chat .tpa-agent-message-bar .pf-chatbot__message-bar-input {
   display: flex;
   align-items: center;
   padding-block: var(--pf-t--global--spacer--sm);
 }
 
-.tpa-agent-chat .tpa-agent-message-bar .pf-chatbot__message-bar-input {
-  display: flex;
-  align-items: center;
-}
-
-/* Stabilize layout; do not stretch — PF height:100% misaligns text vs 1.5rem icons */
 .tpa-agent-chat .tpa-agent-message-bar .pf-chatbot__message-textarea,
 .tpa-agent-chat .tpa-agent-message-bar .pf-chatbot__message-textarea > * {
   margin-block: 0 !important;
@@ -199,18 +221,24 @@
  * Prefer darker header icons (GitHub / default MenuToggle) over PF chatbot subtle grey.
  * New chat uses pf-chatbot__button--toggle-menu; settings uses --toggle-options.
  */
-.tpa-agent-chat--popup .pf-chatbot__button--toggle-menu .pf-v6-c-icon__content,
-.tpa-agent-chat--popup .pf-chatbot__button--toggle-menu svg,
+.tpa-agent-chat--popup
+  .pf-chatbot__button--toggle-menu:not(:disabled)
+  .pf-v6-c-icon__content,
+.tpa-agent-chat--popup .pf-chatbot__button--toggle-menu:not(:disabled) svg,
 .tpa-agent-settings-menu__toggle.pf-chatbot__button--toggle-options
   .pf-v6-c-icon__content,
 .tpa-agent-settings-menu__toggle.pf-chatbot__button--toggle-options svg {
   color: var(--pf-t--global--icon--color--regular);
 }
 
-.tpa-agent-chat--popup .pf-chatbot__button--toggle-menu:hover .pf-v6-c-icon__content,
-.tpa-agent-chat--popup .pf-chatbot__button--toggle-menu:hover svg,
-.tpa-agent-chat--popup .pf-chatbot__button--toggle-menu:focus .pf-v6-c-icon__content,
-.tpa-agent-chat--popup .pf-chatbot__button--toggle-menu:focus svg,
+.tpa-agent-chat--popup
+  .pf-chatbot__button--toggle-menu:not(:disabled):hover
+  .pf-v6-c-icon__content,
+.tpa-agent-chat--popup .pf-chatbot__button--toggle-menu:not(:disabled):hover svg,
+.tpa-agent-chat--popup
+  .pf-chatbot__button--toggle-menu:not(:disabled):focus
+  .pf-v6-c-icon__content,
+.tpa-agent-chat--popup .pf-chatbot__button--toggle-menu:not(:disabled):focus svg,
 .tpa-agent-settings-menu__toggle.pf-chatbot__button--toggle-options:hover
   .pf-v6-c-icon__content,
 .tpa-agent-settings-menu__toggle.pf-chatbot__button--toggle-options:hover svg,
@@ -335,18 +363,24 @@
 }
 
 .tpa-agent-embedded--fill {
+  --tpa-agent-home-chat-max-height: clamp(22rem, calc(100vh - 12rem), 34rem);
+
   display: flex;
   flex-direction: column;
-  min-height: 22rem;
+  /* Grow naturally for a new or short conversation, then scroll at this limit. */
+  max-height: var(--tpa-agent-home-chat-max-height);
+  min-height: 0;
+  overflow: hidden;
 }
 
 .tpa-agent-embedded--fill .pf-chatbot.pf-chatbot--embedded,
 .tpa-agent-embedded--fill .pf-chatbot-container.pf-chatbot-container--embedded {
   width: 100%;
   max-width: 100%;
-  min-height: 22rem;
-  max-height: none;
-  flex: 1;
+  height: auto;
+  max-height: var(--tpa-agent-home-chat-max-height);
+  flex: 0 1 auto;
+  min-height: 0;
 }
 
 .tpa-agent-embedded--fill .pf-chatbot__content {
@@ -356,6 +390,7 @@
   align-items: stretch !important;
   width: 100%;
   flex: 1;
+  min-height: 0;
 }
 
 .tpa-agent-embedded--fill .pf-chatbot__messagebox {
@@ -364,6 +399,7 @@
   margin-inline: 0 !important;
   align-self: stretch;
   flex: 1;
+  min-height: 0;
 }
 
 .tpa-agent-embedded--fill .pf-chatbot__footer {
@@ -394,7 +430,6 @@
   min-width: 0;
 }
 
-/* Message bar toolbar — Developer Hub–style context control */
 .tpa-agent-message-bar-toolbar {
   display: flex;
   align-items: center;
@@ -437,23 +472,11 @@
   object-fit: contain;
 }
 
-/* Launcher FAB — between PF lg (1.5rem) and prior 2.25rem */
-.tpa-agent-launcher-icon {
-  width: 2rem;
-  height: 2rem;
+.tpa-agent-masthead-icon {
+  width: var(--pf-t--global--icon--size--lg);
+  height: var(--pf-t--global--icon--size--lg);
   display: block;
   object-fit: contain;
-}
-
-.pf-v6-c-button.pf-chatbot__button.pf-chatbot__button--round .pf-v6-c-icon {
-  width: 2rem;
-  height: 2rem;
-}
-
-/* RH UI icon is dark; invert on the brand FAB for contrast */
-.pf-v6-c-button.pf-chatbot__button .tpa-agent-launcher-icon,
-.pf-v6-c-button.pf-chatbot__button .tpa-agent-chat-icon {
-  filter: brightness(0) invert(1);
 }
 
 .tpa-agent-ask-action.pf-v6-c-button.pf-m-plain {
@@ -473,14 +496,4 @@
   color: var(--pf-t--global--text--color--regular);
   border-color: var(--pf-t--global--border--color--brand--default);
   background-color: var(--pf-t--global--background--color--secondary--default);
-}
-
-/* Floating launcher FAB — circle in production (chatbot --round loses to PF button CSS order). */
-.pf-v6-c-button.pf-chatbot__button.pf-chatbot__button--round {
-  border-radius: 50%;
-  width: 3rem;
-  height: 3rem;
-  min-width: 3rem;
-  min-height: 3rem;
-  padding: var(--pf-t--global--spacer--sm);
 }

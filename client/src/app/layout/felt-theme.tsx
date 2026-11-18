@@ -7,10 +7,8 @@ import {
 } from "@tsd-ui/core";
 
 import {
+  Button,
   Divider,
-  Icon,
-  MenuToggle,
-  type MenuToggleElement,
   Select,
   SelectGroup,
   SelectList,
@@ -222,7 +220,7 @@ export const AppearanceSelector: React.FC = () => {
   const [isOpen, setIsOpen] = React.useState(false);
   const heldOpenForContrastTour = React.useRef(false);
   const lastTourNotify = React.useRef({ tourAttr: "", at: 0 });
-  const menuToggleElRef = React.useRef<MenuToggleElement | null>(null);
+  const menuToggleElRef = React.useRef<HTMLButtonElement | null>(null);
 
   const safeMode: ThemeMode = isThemeModeValid(mode) ? mode : "system";
   const selectedContrast = effectiveContrastMode;
@@ -331,14 +329,14 @@ export const AppearanceSelector: React.FC = () => {
     }
   };
 
-  const setToggleRef = (toggleRef: React.Ref<MenuToggleElement>) => {
-    return (node: MenuToggleElement | null) => {
+  const setToggleRef = (toggleRef: React.Ref<HTMLButtonElement>) => {
+    return (node: HTMLButtonElement | null) => {
       menuToggleElRef.current = node;
       if (typeof toggleRef === "function") {
         toggleRef(node);
       } else if (toggleRef && "current" in toggleRef) {
         (
-          toggleRef as React.MutableRefObject<MenuToggleElement | null>
+          toggleRef as React.MutableRefObject<HTMLButtonElement | null>
         ).current = node;
       }
     };
@@ -350,18 +348,15 @@ export const AppearanceSelector: React.FC = () => {
       selected={[safeMode, selectedContrast]}
       onSelect={handleSelect}
       onOpenChange={setAppearanceOpen}
-      toggle={(toggleRef: React.Ref<MenuToggleElement>) => (
-        <MenuToggle
+      toggle={(toggleRef) => (
+        <Button
           ref={setToggleRef(toggleRef)}
-          variant="plain"
+          variant="control"
           onClick={() => setAppearanceOpen(!isOpen)}
-          isExpanded={isOpen}
+          aria-expanded={isOpen}
+          className="masthead-control-button"
           data-tour="switch-contrast-modes.open-settings"
-          icon={
-            <Icon size="lg">
-              <CogIcon />
-            </Icon>
-          }
+          icon={<CogIcon />}
           aria-label={`Display settings. Color scheme: ${colorSchemeMetadata[safeMode].displayText}. Contrast: ${contrastMetadata[selectedContrast].displayText}.`}
         />
       )}

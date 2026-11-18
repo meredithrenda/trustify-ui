@@ -44,7 +44,12 @@ export const CorrelationAssessmentDetails: React.FC<
         </Title>
       </StackItem>
       <StackItem>
-        <DescriptionList isHorizontal isCompact>
+        <DescriptionList
+          isHorizontal
+          isCompact
+          displaySize="lg"
+          horizontalTermWidthModifier={{ default: "16ch" }}
+        >
           <DescriptionListGroup>
             <DescriptionListTerm>Verdict</DescriptionListTerm>
             <DescriptionListDescription>

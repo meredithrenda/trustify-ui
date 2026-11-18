@@ -62,6 +62,13 @@ npm run generate
 npm run build
 ```
 
+## Local Prototype Workflow
+
+- Use mock data for local development. Start the prototype with `npm run start:dev`, which enables the client mock-data mode by default.
+- Make and review every change locally at `http://localhost:3000` before making it shareable.
+- Do not commit or push changes unless the user explicitly asks. When explicitly asked to “commit and push,” run the relevant checks, commit the approved changes, and push them to `origin/main`.
+- Pushing to `main` deploys the mock-data build to GitHub Pages at `https://meredithrenda.github.io/trustify-ui/`.
+
 ## Golden Rules
 
 - **Prefer small, focused changes.** One feature or fix per PR.
@@ -104,7 +111,7 @@ See [CONVENTIONS.md § API Client Pipeline](CONVENTIONS.md#api-client-pipeline) 
 
 ## UI and PatternFly Expectations
 
-- **Use PatternFly 6 components** for all UI (`@patternfly/react-core`, `@patternfly/react-table`).
+- **Use PatternFly 6 components, guidelines, and standards** for all UI (`@patternfly/react-core`, `@patternfly/react-table`). Prefer established PatternFly patterns and accessibility guidance; use custom UI only when PatternFly has no suitable solution.
 - **Table controls pattern**: Use `useTableControlState()` + `useTableControlProps()` for pagination/sorting/filtering.
   - State persists to URL params, localStorage, sessionStorage, or React state.
   - Enables shareable URLs with filters/sort/pagination state.

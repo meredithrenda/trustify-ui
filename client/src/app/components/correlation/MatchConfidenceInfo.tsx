@@ -35,9 +35,7 @@ export const MatchConfidenceInfo: React.FC<MatchConfidenceInfoProps> = ({
       flexWrap={{ default: "nowrap" }}
     >
       <FlexItem>
-        <Content component="p">
-          <strong>{matchConfidencePercent}%</strong>
-        </Content>
+        <strong>{matchConfidencePercent}%</strong>
       </FlexItem>
       <FlexItem>
         <Popover

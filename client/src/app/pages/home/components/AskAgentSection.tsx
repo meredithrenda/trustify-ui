@@ -1,7 +1,10 @@
 import type React from "react";
 
-import { Button, Card, CardBody, Flex, FlexItem, Title } from "@patternfly/react-core";
-import { ChatbotDisplayMode } from "@patternfly/chatbot";
+import { Card, CardBody, Flex, FlexItem, Title } from "@patternfly/react-core";
+import {
+  ChatbotDisplayMode,
+  ChatbotHeaderMenu,
+} from "@patternfly/chatbot";
 
 import tpaAgentAiExperienceIconMedium from "@app/images/rh-ui-icon-ai-experience-medium.png";
 
@@ -9,7 +12,6 @@ import {
   TPA_AGENT_HOME_WELCOME_PROMPTS,
   TPA_INTELLIGENCE_ASSISTANT_DISPLAY_NAME,
   TpaAgentChatBody,
-  TpaAgentHeaderSettingsMenu,
   TpaAgentModelSelector,
   useTpaAgent,
 } from "@app/components/tpa-agent";
@@ -17,7 +19,10 @@ import {
 import "@app/components/tpa-agent/tpa-agent.css";
 
 export const AskAgentSection: React.FC = () => {
-  const { messages, startNewChat } = useTpaAgent();
+  const {
+    isChatHistoryOpen,
+    setIsChatHistoryOpen,
+  } = useTpaAgent();
 
   return (
     <Card>
@@ -33,6 +38,13 @@ export const AskAgentSection: React.FC = () => {
               alignItems={{ default: "alignItemsCenter" }}
               gap={{ default: "gapSm" }}
             >
+              <FlexItem>
+                <ChatbotHeaderMenu
+                  aria-expanded={isChatHistoryOpen}
+                  isCompact
+                  onMenuToggle={() => setIsChatHistoryOpen(!isChatHistoryOpen)}
+                />
+              </FlexItem>
               <FlexItem>
                 <img
                   alt=""
@@ -54,16 +66,6 @@ export const AskAgentSection: React.FC = () => {
               gap={{ default: "gapMd" }}
               justifyContent={{ default: "justifyContentFlexEnd" }}
             >
-              {messages.length > 0 && (
-                <FlexItem>
-                  <Button variant="link" onClick={startNewChat}>
-                    Clear conversation
-                  </Button>
-                </FlexItem>
-              )}
-              <FlexItem>
-                <TpaAgentHeaderSettingsMenu />
-              </FlexItem>
               <FlexItem>
                 <TpaAgentModelSelector
                   className="tpa-agent-section__model"

@@ -33,6 +33,10 @@ interface TpaAgentContextValue {
   displayMode: ChatbotDisplayMode;
   setDisplayMode: (mode: ChatbotDisplayMode) => void;
   messages: MessageProps[];
+  chatHistory: TpaAgentChatHistoryItem[];
+  isChatHistoryOpen: boolean;
+  setIsChatHistoryOpen: (isOpen: boolean) => void;
+  selectChat: (id: string) => void;
   announcement: string | undefined;
   isSendButtonDisabled: boolean;
   sendMessage: (message: string) => void;
@@ -49,6 +53,12 @@ interface TpaAgentContextValue {
   clearContextFocus: () => void;
 }
 
+export interface TpaAgentChatHistoryItem {
+  id: string;
+  messages: MessageProps[];
+  title: string;
+}
+
 const TpaAgentContext = React.createContext<TpaAgentContextValue | undefined>(
   undefined,
 );
@@ -61,6 +71,9 @@ export const TpaAgentProvider: React.FC<{ children: React.ReactNode }> = ({
     ChatbotDisplayMode.default,
   );
   const [messages, setMessages] = React.useState<MessageProps[]>([]);
+  const [chatHistory, setChatHistory] = React.useState<TpaAgentChatHistoryItem[]>([]);
+  const [isChatHistoryOpen, setIsChatHistoryOpen] = React.useState(false);
+  const [activeChatId, setActiveChatId] = React.useState(generateMessageId);
   const [announcement, setAnnouncement] = React.useState<string>();
   const [isSendButtonDisabled, setIsSendButtonDisabled] = React.useState(false);
   const [selectedModel, setSelectedModel] = React.useState<TpaAgentModel>(
@@ -191,12 +204,40 @@ export const TpaAgentProvider: React.FC<{ children: React.ReactNode }> = ({
   );
 
   const startNewChat = React.useCallback(() => {
+    if (messages.length > 0) {
+      const firstUserMessage = messages.find((message) => message.role === "user");
+      const title =
+        typeof firstUserMessage?.content === "string"
+          ? firstUserMessage.content
+          : "Untitled conversation";
+      setChatHistory((current) => [
+        ...current.filter((conversation) => conversation.id !== activeChatId),
+        { id: activeChatId, messages, title },
+      ]);
+    }
+    setActiveChatId(generateMessageId());
     setMessages([]);
     setAnnouncement(undefined);
     setIsSendButtonDisabled(false);
     setContextFocus(null);
     setUsePageContext(false);
-  }, []);
+  }, [activeChatId, messages]);
+
+  const selectChat = React.useCallback(
+    (id: string) => {
+      const conversation = chatHistory.find((item) => item.id === id);
+      if (!conversation) {
+        return;
+      }
+      setActiveChatId(id);
+      setMessages(conversation.messages);
+      setAnnouncement(undefined);
+      setIsSendButtonDisabled(false);
+      setContextFocus(null);
+      setUsePageContext(false);
+    },
+    [chatHistory],
+  );
 
   const value = React.useMemo<TpaAgentContextValue>(
     () => ({
@@ -207,6 +248,10 @@ export const TpaAgentProvider: React.FC<{ children: React.ReactNode }> = ({
       displayMode,
       setDisplayMode,
       messages,
+      chatHistory,
+      isChatHistoryOpen,
+      setIsChatHistoryOpen,
+      selectChat,
       announcement,
       isSendButtonDisabled,
       sendMessage,
@@ -226,6 +271,9 @@ export const TpaAgentProvider: React.FC<{ children: React.ReactNode }> = ({
       chatbotVisible,
       displayMode,
       messages,
+      chatHistory,
+      isChatHistoryOpen,
+      selectChat,
       announcement,
       isSendButtonDisabled,
       sendMessage,
