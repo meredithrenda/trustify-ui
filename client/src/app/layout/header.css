@@ -6,3 +6,19 @@
     --pf-t--global--spacer--control--horizontal--compact
   );
 }
+
+.masthead-toolbar .pf-v6-c-toolbar__content-section {
+  column-gap: var(--pf-t--global--spacer--sm);
+}
+
+.masthead-toolbar .pf-v6-c-toolbar__group.pf-m-action-group {
+  --pf-v6-c-toolbar__group--m-action-group--ColumnGap: var(
+    --pf-t--global--spacer--sm
+  );
+}
+
+.masthead-user-toggle.pf-v6-c-menu-toggle {
+  --pf-v6-c-menu-toggle--BorderRadius: var(
+    --pf-t--global--border--radius--control--form-element
+  );
+}

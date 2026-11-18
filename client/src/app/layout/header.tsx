@@ -68,6 +68,8 @@ const HeaderAppInner: React.FC<IHeaderAppInnerProps> = ({ auth }) => {
   } = getBranding();
 
   const navigate = useNavigate();
+  const username =
+    auth?.user?.profile.preferred_username ?? auth?.user?.profile.sub ?? "Username";
 
   const [isAboutModalOpen, toggleIsAboutModalOpen] = useReducer(
     (state) => !state,
@@ -134,7 +136,12 @@ const HeaderAppInner: React.FC<IHeaderAppInnerProps> = ({ auth }) => {
           </MastheadBrand>
         </MastheadMain>
         <MastheadContent>
-          <Toolbar aria-label="toolbar" isFullHeight isStatic>
+          <Toolbar
+            aria-label="toolbar"
+            className="masthead-toolbar"
+            isFullHeight
+            isStatic
+          >
             <ToolbarContent>
               {/* toolbar items to always show */}
               <ToolbarGroup
@@ -151,7 +158,7 @@ const HeaderAppInner: React.FC<IHeaderAppInnerProps> = ({ auth }) => {
               <ToolbarGroup
                 aria-label="header-toolbar-desktop"
                 variant="action-group"
-                gap={{ default: "gapNone", md: "gapMd" }}
+                gap={{ default: "gapNone", md: "gapSm" }}
                 visibility={{
                   default: "hidden",
                   "2xl": "visible",
@@ -213,7 +220,7 @@ const HeaderAppInner: React.FC<IHeaderAppInnerProps> = ({ auth }) => {
               <ToolbarGroup
                 aria-label="header-toolbar-mobile"
                 variant="action-group"
-                gap={{ default: "gapNone", md: "gapMd" }}
+                gap={{ default: "gapNone", md: "gapSm" }}
                 visibility={{ lg: "hidden" }}
               >
                 <ToolbarItem>
@@ -279,40 +286,36 @@ const HeaderAppInner: React.FC<IHeaderAppInnerProps> = ({ auth }) => {
                   md: "visible",
                 }}
               >
-                {auth && (
-                  <ToolbarItem
-                    visibility={{ default: "hidden", md: "visible" }}
+                <ToolbarItem visibility={{ default: "hidden", md: "visible" }}>
+                  <Dropdown
+                    isOpen={isUserDropdownOpen}
+                    onSelect={() => setIsUserDropdownOpen(false)}
+                    onOpenChange={(isOpen: boolean) =>
+                      setIsUserDropdownOpen(isOpen)
+                    }
+                    popperProps={{ position: "right" }}
+                    toggle={(toggleRef: React.Ref<MenuToggleElement>) => (
+                      <MenuToggle
+                        className="masthead-user-toggle"
+                        ref={toggleRef}
+                        onClick={() => setIsUserDropdownOpen(!isUserDropdownOpen)}
+                        isFullHeight
+                        isExpanded={isUserDropdownOpen}
+                        icon={<Avatar src={imgAvatar} alt="" size="sm" />}
+                      >
+                        {username}
+                      </MenuToggle>
+                    )}
                   >
-                    <Dropdown
-                      isOpen={isUserDropdownOpen}
-                      onSelect={() => setIsUserDropdownOpen(false)}
-                      onOpenChange={(isOpen: boolean) =>
-                        setIsUserDropdownOpen(isOpen)
-                      }
-                      popperProps={{ position: "right" }}
-                      toggle={(toggleRef: React.Ref<MenuToggleElement>) => (
-                        <MenuToggle
-                          ref={toggleRef}
-                          onClick={() =>
-                            setIsUserDropdownOpen(!isUserDropdownOpen)
-                          }
-                          isFullHeight
-                          isExpanded={isUserDropdownOpen}
-                          icon={<Avatar src={imgAvatar} alt="" size="sm" />}
-                        >
-                          {auth.user?.profile.preferred_username ||
-                            auth.user?.profile.sub}
-                        </MenuToggle>
-                      )}
-                    >
-                      <DropdownList>
+                    <DropdownList>
+                      {auth ? (
                         <DropdownItem key="logout" onClick={logout}>
                           Logout
                         </DropdownItem>
-                      </DropdownList>
-                    </Dropdown>
-                  </ToolbarItem>
-                )}
+                      ) : null}
+                    </DropdownList>
+                  </Dropdown>
+                </ToolbarItem>
               </ToolbarGroup>
 
               {rightBrand ? (
