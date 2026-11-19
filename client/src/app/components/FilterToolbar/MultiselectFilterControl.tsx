@@ -3,12 +3,16 @@ import * as React from "react";
 import {
   Badge,
   Button,
+  Divider,
   Label,
+  MenuSearch,
+  MenuSearchInput,
   MenuToggle,
   type MenuToggleElement,
   Select,
   SelectList,
   SelectOption,
+  SearchInput,
   TextInputGroup,
   TextInputGroupMain,
   TextInputGroupUtilities,
@@ -178,7 +182,7 @@ export const MultiselectFilterControl = <TItem,>({
   const toggle = (toggleRef: React.Ref<MenuToggleElement>) => (
     <MenuToggle
       ref={toggleRef}
-      variant="typeahead"
+      variant={category.hasSearchAtTop ? undefined : "typeahead"}
       onClick={() => {
         setIsFilterDropdownOpen(!isFilterDropdownOpen);
       }}
@@ -186,46 +190,50 @@ export const MultiselectFilterControl = <TItem,>({
       isDisabled={isDisabled || !category.selectOptions.length}
       isFullWidth
     >
-      <TextInputGroup isPlain>
-        <TextInputGroupMain
-          value={inputValue}
-          onClick={() => {
-            setIsFilterDropdownOpen(!isFilterDropdownOpen);
-          }}
-          onChange={onTextInputChange}
-          onKeyDown={onInputKeyDown}
-          id={withPrefix("typeahead-select-input")}
-          autoComplete="off"
-          innerRef={textInputRef}
-          placeholder={category.placeholderText}
-          aria-activedescendant={
-            getFocusedItem()
-              ? withPrefix(`option-${focusedItemIndex}`)
-              : undefined
-          }
-          role="combobox"
-          isExpanded={isFilterDropdownOpen}
-          aria-controls={withPrefix("select-typeahead-listbox")}
-        />
+      {category.hasSearchAtTop ? (
+        filterValue?.length ? `${filterValue.length} selected` : "Any"
+      ) : (
+        <TextInputGroup isPlain>
+          <TextInputGroupMain
+            value={inputValue}
+            onClick={() => {
+              setIsFilterDropdownOpen(!isFilterDropdownOpen);
+            }}
+            onChange={onTextInputChange}
+            onKeyDown={onInputKeyDown}
+            id={withPrefix("typeahead-select-input")}
+            autoComplete="off"
+            innerRef={textInputRef}
+            placeholder={category.placeholderText}
+            aria-activedescendant={
+              getFocusedItem()
+                ? withPrefix(`option-${focusedItemIndex}`)
+                : undefined
+            }
+            role="combobox"
+            isExpanded={isFilterDropdownOpen}
+            aria-controls={withPrefix("select-typeahead-listbox")}
+          />
 
-        <TextInputGroupUtilities>
-          {!!inputValue && (
-            <Button
-              variant="plain"
-              onClick={() => {
-                setInputValue("");
-                textInputRef?.current?.focus();
-              }}
-              aria-label="Clear input value"
-            >
-              <TimesIcon aria-hidden />
-            </Button>
-          )}
-          {filterValue?.length ? (
-            <Badge isRead>{filterValue.length}</Badge>
-          ) : null}
-        </TextInputGroupUtilities>
-      </TextInputGroup>
+          <TextInputGroupUtilities>
+            {!!inputValue && (
+              <Button
+                variant="plain"
+                onClick={() => {
+                  setInputValue("");
+                  textInputRef?.current?.focus();
+                }}
+                aria-label="Clear input value"
+              >
+                <TimesIcon aria-hidden />
+              </Button>
+            )}
+            {filterValue?.length ? (
+              <Badge isRead>{filterValue.length}</Badge>
+            ) : null}
+          </TextInputGroupUtilities>
+        </TextInputGroup>
+      )}
     </MenuToggle>
   );
 
@@ -253,6 +261,25 @@ export const MultiselectFilterControl = <TItem,>({
             onSelect={(_, selection) => onSelect(selection as string)}
             isOpen={isFilterDropdownOpen}
           >
+            {category.hasSearchAtTop ? (
+              <>
+                <MenuSearch>
+                  <MenuSearchInput>
+                    <SearchInput
+                      aria-label={`Search ${category.title.toLowerCase()} options`}
+                      onChange={onTextInputChange}
+                      onClear={(event) => {
+                        event.stopPropagation();
+                        setInputValue("");
+                      }}
+                      placeholder={`Search ${category.title.toLowerCase()}`}
+                      value={inputValue}
+                    />
+                  </MenuSearchInput>
+                </MenuSearch>
+                <Divider />
+              </>
+            ) : null}
             <SelectList id={withPrefix("select-typeahead-listbox")}>
               {filteredOptions.map(
                 ({ groupLabel, label, value, optionProps = {} }, index) => (

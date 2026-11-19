@@ -2,12 +2,16 @@ import React from "react";
 
 import {
   Content,
+  SearchInput,
   Stack,
   StackItem,
   Tab,
   TabContent,
   TabTitleText,
   Tabs,
+  Toolbar,
+  ToolbarContent,
+  ToolbarItem,
 } from "@patternfly/react-core";
 
 import { CryptoAssetsTable } from "./CryptoAssetsTable";
@@ -57,6 +61,15 @@ export const CryptoInventoryTabs: React.FC<CryptoInventoryTabsProps> = ({
   const algorithmsCount = algorithmTabCount ?? algorithmAssets.length;
   const relatedMaterialCount =
     relatedMaterialTabCount ?? relatedMaterialAssets.length;
+  const [keySearch, setKeySearch] = React.useState("");
+  const filteredRelatedMaterialAssets = React.useMemo(() => {
+    const searchTerm = keySearch.trim().toLowerCase();
+    return searchTerm
+      ? relatedMaterialAssets.filter((asset) =>
+          asset.name.toLowerCase().includes(searchTerm),
+        )
+      : relatedMaterialAssets;
+  }, [keySearch, relatedMaterialAssets]);
 
   return (
     <Stack hasGutter>
@@ -112,20 +125,37 @@ export const CryptoInventoryTabs: React.FC<CryptoInventoryTabsProps> = ({
         {activeTab === RELATED_MATERIAL_TAB && (
           <TabContent eventKey={RELATED_MATERIAL_TAB}>
             <Stack hasGutter>
+              <StackItem>
+                <Toolbar>
+                  <ToolbarContent>
+                    <ToolbarItem>
+                      <SearchInput
+                        aria-label="Search keys by name"
+                        onChange={(_event, value) => setKeySearch(value)}
+                        onClear={() => setKeySearch("")}
+                        placeholder="Search by key name"
+                        value={keySearch}
+                      />
+                    </ToolbarItem>
+                  </ToolbarContent>
+                </Toolbar>
+              </StackItem>
               {relatedMaterialDescription ? (
                 <StackItem>{relatedMaterialDescription}</StackItem>
               ) : null}
               <StackItem>
-                {relatedMaterialAssets.length > 0 ? (
+                {filteredRelatedMaterialAssets.length > 0 ? (
                   <CryptoRelatedMaterialTable
-                    assets={relatedMaterialAssets}
+                    assets={filteredRelatedMaterialAssets}
                     onSelectAsset={onSelectAsset}
                     showSbomColumn={showSbomColumn}
                     renderSbomCell={renderSbomCell}
                   />
                 ) : (
                   <Content component="p">
-                    No keys detected.
+                    {relatedMaterialAssets.length > 0
+                      ? "No keys match this search."
+                      : "No keys detected."}
                   </Content>
                 )}
               </StackItem>

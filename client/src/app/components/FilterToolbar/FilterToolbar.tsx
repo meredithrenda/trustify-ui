@@ -89,6 +89,8 @@ export interface IMultiselectFilterCategory<
   selectOptions: FilterSelectOptionProps[];
   /** Option search input field placeholder text. */
   placeholderText?: string;
+  /** Renders the option search field at the top of the opened selector. */
+  hasSearchAtTop?: boolean;
   /** How to connect multiple selected options together. Defaults to "AND". */
   logicOperator?: "AND" | "OR";
 }
