@@ -111,6 +111,23 @@ export const AdvisoryDetails: React.FC = () => {
     (ref) => ref.category === "self",
   );
 
+  const advisoryDescription = React.useMemo(() => {
+    const csafDescription = csafData?.document.notes
+      ?.find((note) => note.category === "description")
+      ?.text ??
+      csafData?.vulnerabilities
+        .flatMap((vulnerability) => vulnerability.notes ?? [])
+        .find((note) => note.category === "description")
+        ?.text;
+
+    return (
+      csafDescription ??
+      advisory?.vulnerabilities.find(
+        (vulnerability) => vulnerability.description,
+      )?.description
+    );
+  }, [advisory, csafData]);
+
   const csafTabKeys = [
     "csaf-overview",
     "csaf-vulnerabilities",
@@ -159,10 +176,10 @@ export const AdvisoryDetails: React.FC = () => {
         </Breadcrumb>
       </PageSection>
       <PageSection>
-        <Split>
-          <SplitItem isFilled>
-            <Flex direction={{ default: "column" }} gap={{ default: "gapSm" }}>
-              <FlexItem>
+        <Stack hasGutter>
+          <StackItem>
+            <Split>
+              <SplitItem isFilled>
                 <Flex
                   alignItems={{ default: "alignItemsCenter" }}
                   gap={{ default: "gapMd" }}
@@ -188,56 +205,63 @@ export const AdvisoryDetails: React.FC = () => {
                     </LabelGroup>
                   </FlexItem>
                 </Flex>
-              </FlexItem>
-            </Flex>
-          </SplitItem>
-          <SplitItem>
-            {advisory && (
-              <Dropdown
-                isOpen={isActionsDropdownOpen}
-                onSelect={() => setIsActionsDropdownOpen(false)}
-                onOpenChange={(isOpen) => setIsActionsDropdownOpen(isOpen)}
-                popperProps={{ position: "right" }}
-                toggle={(toggleRef: React.Ref<MenuToggleElement>) => (
-                  <MenuToggle
-                    ref={toggleRef}
-                    onClick={handleActionsDropdownToggle}
-                    isExpanded={isActionsDropdownOpen}
+              </SplitItem>
+              <SplitItem>
+                {advisory && (
+                  <Dropdown
+                    isOpen={isActionsDropdownOpen}
+                    onSelect={() => setIsActionsDropdownOpen(false)}
+                    onOpenChange={(isOpen) => setIsActionsDropdownOpen(isOpen)}
+                    popperProps={{ position: "right" }}
+                    toggle={(toggleRef: React.Ref<MenuToggleElement>) => (
+                      <MenuToggle
+                        ref={toggleRef}
+                        onClick={handleActionsDropdownToggle}
+                        isExpanded={isActionsDropdownOpen}
+                      >
+                        Actions
+                      </MenuToggle>
+                    )}
+                    ouiaId="BasicDropdown"
+                    shouldFocusToggleOnSelect
                   >
-                    Actions
-                  </MenuToggle>
+                    <DropdownList>
+                      <DropdownItem
+                        key="advisory"
+                        onClick={() => {
+                          if (advisoryId) {
+                            downloadAdvisory(
+                              advisoryId,
+                              advisory?.identifier
+                                ? `${advisory?.identifier}.json`
+                                : `${advisoryId}.json`,
+                            );
+                          }
+                        }}
+                      >
+                        Download Advisory
+                      </DropdownItem>
+                      <Divider component="li" key="separator" />
+                      <DropdownItem
+                        key="delete"
+                        onClick={() => setIsDeleteDialogOpen(true)}
+                      >
+                        Delete
+                      </DropdownItem>
+                    </DropdownList>
+                  </Dropdown>
                 )}
-                ouiaId="BasicDropdown"
-                shouldFocusToggleOnSelect
-              >
-                <DropdownList>
-                  <DropdownItem
-                    key="advisory"
-                    onClick={() => {
-                      if (advisoryId) {
-                        downloadAdvisory(
-                          advisoryId,
-                          advisory?.identifier
-                            ? `${advisory?.identifier}.json`
-                            : `${advisoryId}.json`,
-                        );
-                      }
-                    }}
-                  >
-                    Download Advisory
-                  </DropdownItem>
-                  <Divider component="li" key="separator" />
-                  <DropdownItem
-                    key="delete"
-                    onClick={() => setIsDeleteDialogOpen(true)}
-                  >
-                    Delete
-                  </DropdownItem>
-                </DropdownList>
-              </Dropdown>
-            )}
-          </SplitItem>
-        </Split>
+              </SplitItem>
+            </Split>
+          </StackItem>
+          {advisoryDescription && (
+            <StackItem>
+              <Content>
+                <Content component="p">{advisoryDescription}</Content>
+              </Content>
+            </StackItem>
+          )}
+        </Stack>
       </PageSection>
       <PageSection>
         <Tabs

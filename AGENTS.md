@@ -69,6 +69,13 @@ npm run build
 - Do not commit or push changes unless the user explicitly asks. When explicitly asked to “commit and push,” run the relevant checks, commit the approved changes, and push them to `origin/main`.
 - Pushing to `main` deploys the mock-data build to GitHub Pages at `https://meredithrenda.github.io/trustify-ui/`.
 
+## Jira Workflow
+
+- Create, edit, or otherwise manage the user's Jira stories only in the `DTUX` (Developer Experience UX) project unless the user explicitly names a different project.
+- Never create or modify issues in the `TC` / Trusted Profile Analyzer Jira project on the user's behalf. That project is for engineering work.
+- For DTUX work, use the RHTPA component and UXD label, assign the issue to the user, and include the appropriate parent epic, Activity Type, and Story Points before creating it. Ask for a parent epic when it is not known.
+- Create new DTUX stories in the `Backlog` status, never `New`. The Jira creation action initially defaults to `New`, so immediately transition each new issue to `Backlog` (transition id `31`).
+
 ## Golden Rules
 
 - **Prefer small, focused changes.** One feature or fix per PR.
