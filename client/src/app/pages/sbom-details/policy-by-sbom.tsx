@@ -136,7 +136,7 @@ export const PolicyBySbom: React.FC<PolicyBySbomProps> = ({ sbomId }) => {
     () => [
       {
         categoryKey: FILTER_TEXT_CATEGORY_KEY,
-        title: "Filter text",
+        title: "Search",
         placeholderText: "Search",
         type: FilterType.search,
         matcher: (filter: string, item: SbomPolicyRunView) => {

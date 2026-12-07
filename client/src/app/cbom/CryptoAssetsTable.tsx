@@ -102,7 +102,7 @@ const getColumns = (
     if (showPackagesColumn) {
       columns.push({
         key: "packages",
-        title: "Packages",
+        title: "PURLs",
         width: 13,
         modifier: "truncate",
       });

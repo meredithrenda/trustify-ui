@@ -21,7 +21,7 @@ test.describe.skip("Filter validations", { tag: "@tier1" }, () => {
     const table = await vulnerabilityTab.getTable();
 
     // Full search
-    await toolbar.applyFilter({ "Filter text": "CVE-2023-4853" });
+    await toolbar.applyFilter({ "Search": "CVE-2023-4853" });
     await expect(table).toHaveColumnWithValue("Id", "CVE-2023-4853");
 
     // Labels filter

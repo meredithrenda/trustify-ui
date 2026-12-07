@@ -228,7 +228,7 @@ export const VulnerabilitiesBySbom: React.FC<VulnerabilitiesBySbomProps> = ({
 			? [
 					{
 						categoryKey: FILTER_TEXT_CATEGORY_KEY,
-						title: "Filter text",
+						title: "Search",
 						placeholderText: "Search",
 						type: FilterType.search,
 						getItemValue: (item) =>

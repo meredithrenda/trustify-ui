@@ -16,7 +16,7 @@ Feature: Importer Explorer - View importers details
 
     Scenario: Filter importers by name using search
         When User navigates to Importers page
-        And User applies filter "Filter text" with value "<importerName>"
+        And User applies filter "Search" with value "<importerName>"
         Then The importers table shows <expectedCount> row(s)
 
         Examples:

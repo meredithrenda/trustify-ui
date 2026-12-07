@@ -4,7 +4,7 @@ export const PACKAGE_SEARCH_TYPE_OPTIONS: {
   value: PackageSearchType;
   label: string;
 }[] = [
-  { value: "text", label: "Filter text" },
+  { value: "text", label: "Search" },
   { value: "name", label: "Name" },
   { value: "purl", label: "PURL" },
   { value: "cpe", label: "CPE" },

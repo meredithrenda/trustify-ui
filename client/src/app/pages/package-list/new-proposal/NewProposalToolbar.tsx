@@ -96,7 +96,7 @@ export const NewProposalToolbar: React.FC<NewProposalToolbarProps> = ({
 
   const searchTypeLabel =
     PACKAGE_SEARCH_TYPE_OPTIONS.find((option) => option.value === searchType)
-      ?.label ?? "Filter text";
+      ?.label ?? "Search";
 
   const bulkLineCount = appliedBulkPurls
     .split(/\r?\n/)

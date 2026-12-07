@@ -209,7 +209,7 @@ When(
   async ({ page }, sbomName: string) => {
     const listPage = await SbomListPage.fromCurrentPage(page);
     const toolbar = await listPage.getToolbar();
-    await toolbar.applyFilter({ "Filter text": sbomName });
+    await toolbar.applyFilter({ "Search": sbomName });
 
     const table = await listPage.getTable();
     const row = await table.getRowsByCellValue({ Name: sbomName });
@@ -277,11 +277,11 @@ When(
     const pagination = await listPage.getPagination();
     const toolbar = await listPage.getToolbar();
     const table = await listPage.getTable();
-    await toolbar.applyFilter({ "Filter text": sbom1 });
+    await toolbar.applyFilter({ "Search": sbom1 });
     const row1 = await table.getRowsByCellValue({ Name: sbom1 });
     await row1.first().getByRole("checkbox").click();
     await toolbar.clearAllFilters();
-    await toolbar.applyFilter({ "Filter text": sbom2 });
+    await toolbar.applyFilter({ "Search": sbom2 });
     const row2 = await table.getRowsByCellValue({ Name: sbom2 });
     await row2.first().getByRole("checkbox").click();
     await toolbar.clearAllFilters();
@@ -799,7 +799,7 @@ When(
   async ({ page }, sbomName: string) => {
     const detailPage = await SbomGroupDetailPage.fromCurrentPage(page);
     const toolbar = await detailPage.getToolbar();
-    await toolbar.applyFilter({ "Filter text": sbomName });
+    await toolbar.applyFilter({ "Search": sbomName });
   },
 );
 

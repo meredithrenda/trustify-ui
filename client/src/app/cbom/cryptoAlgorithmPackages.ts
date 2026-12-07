@@ -71,7 +71,10 @@ export const getPackageUuidsForAlgorithms = (algorithmNames: string[]): Set<stri
   const uuids = new Set<string>();
   for (const algorithmName of algorithmNames) {
     for (const uuid of ALGORITHM_PACKAGE_UUIDS[algorithmName] ?? []) {
-      uuids.add(uuid);
+      const packageLink = packageLinkByUuid.get(uuid);
+      if (packageLink?.purl?.trim()) {
+        uuids.add(uuid);
+      }
     }
   }
   return uuids;

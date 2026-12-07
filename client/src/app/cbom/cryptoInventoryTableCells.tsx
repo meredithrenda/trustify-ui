@@ -22,14 +22,16 @@ const subtleSmallContent = (
 export const renderCryptoPackagesCell = (
   asset: CryptographicAsset,
 ): React.ReactNode => {
-  if (!asset.packages || asset.packages.length === 0) {
-    return subtleSmallContent("Not linked to a package");
+  const purls = asset.packages?.filter((pkg) => Boolean(pkg.purl?.trim())) ?? [];
+
+  if (purls.length === 0) {
+    return subtleSmallContent("Not linked to a PURL");
   }
 
   return (
     <Link to={getPackageFilteredByAlgorithmUrl([asset.algorithm])}>
-      {asset.packages.length} package
-      {asset.packages.length !== 1 ? "s" : ""}
+      {purls.length} PURL
+      {purls.length !== 1 ? "s" : ""}
     </Link>
   );
 };
