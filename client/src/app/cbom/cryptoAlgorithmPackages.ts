@@ -58,22 +58,31 @@ const ALGORITHM_PACKAGE_UUIDS: Record<string, string[]> = {
   "SLH-DSA-SHA2-128f": [OPENSSL],
 };
 
+/** Demonstrates the Packages-page empty state for crypto links without PURLs. */
+const PURL_LESS_PACKAGE_LINKS: Record<string, Set<string>> = {
+  ECDH: new Set([OPENSSL, HTTPD]),
+};
+
 export const getPackageLinksForAlgorithm = (
   algorithmName: string,
 ): CryptographicAssetPackageLink[] => {
   const uuids = ALGORITHM_PACKAGE_UUIDS[algorithmName] ?? [];
+  const purlLessPackageIds = PURL_LESS_PACKAGE_LINKS[algorithmName];
+
   return uuids
     .map((uuid) => packageLinkByUuid.get(uuid))
-    .filter((link): link is CryptographicAssetPackageLink => link != null);
+    .filter((link): link is CryptographicAssetPackageLink => link != null)
+    .map((link) =>
+      purlLessPackageIds?.has(link.id) ? { ...link, purl: "" } : link,
+    );
 };
 
 export const getPackageUuidsForAlgorithms = (algorithmNames: string[]): Set<string> => {
   const uuids = new Set<string>();
   for (const algorithmName of algorithmNames) {
-    for (const uuid of ALGORITHM_PACKAGE_UUIDS[algorithmName] ?? []) {
-      const packageLink = packageLinkByUuid.get(uuid);
-      if (packageLink?.purl?.trim()) {
-        uuids.add(uuid);
+    for (const packageLink of getPackageLinksForAlgorithm(algorithmName)) {
+      if (packageLink.purl.trim()) {
+        uuids.add(packageLink.id);
       }
     }
   }

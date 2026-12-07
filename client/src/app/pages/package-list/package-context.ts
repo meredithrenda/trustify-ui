@@ -28,6 +28,7 @@ export interface IPackageSearchContext {
 	totalItemCount: number;
 	isFetching: boolean;
 	fetchError: AxiosError | null;
+	showPurlAvailabilityMessage: boolean;
 }
 
 const contextDefaultValue = {} as IPackageSearchContext;

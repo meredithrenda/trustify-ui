@@ -1,4 +1,5 @@
 import { PackageQualifiers } from "@app/components/PackageQualifiers";
+import { NoDataEmptyState } from "@app/components/NoDataEmptyState";
 import { SimplePagination } from "@app/components/SimplePagination";
 import {
 	ConditionalTableBody,
@@ -28,7 +29,12 @@ import { PackageVulnerabilities } from "./components/PackageVulnerabilities";
 import { PackageSearchContext } from "./package-context";
 
 export const PackageTable: React.FC = () => {
-	const { isFetching, fetchError, tableControls } =
+	const {
+		isFetching,
+		fetchError,
+		tableControls,
+		showPurlAvailabilityMessage,
+	} =
 		React.useContext(PackageSearchContext);
 
 	const {
@@ -79,6 +85,14 @@ export const PackageTable: React.FC = () => {
 					isError={!!fetchError}
 					isNoData={currentPageItems.length === 0}
 					numRenderedColumns={numRenderedColumns}
+					noDataEmptyState={
+						showPurlAvailabilityMessage ? (
+							<NoDataEmptyState
+								title="No packages with PURLs"
+								description="This algorithm is linked to packages, but none has a PURL. Packages without PURLs cannot be shown on this page."
+							/>
+						) : undefined
+					}
 				>
 					{currentPageItems.map((item, rowIndex) => {
 						const rowRecs = recommendationsMap.get(item.purl) ?? [];

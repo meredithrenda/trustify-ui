@@ -2,7 +2,11 @@ import {
 	FILTER_TEXT_CATEGORY_KEY,
 	TablePersistenceKeyPrefixes,
 } from "@app/Constants";
-import { getPrototypeAlgorithmFilterOptions } from "@app/cbom/cryptoAlgorithmPackages";
+import {
+	getPackageLinksForAlgorithm,
+	getPackageUuidsForAlgorithms,
+	getPrototypeAlgorithmFilterOptions,
+} from "@app/cbom/cryptoAlgorithmPackages";
 import { FilterType } from "@app/components/FilterToolbar";
 import {
 	getHubRequestParams,
@@ -130,6 +134,13 @@ export const PackageSearchProvider: React.FunctionComponent<
 		tableControlState.filterState.filterValues.has_vulnerabilities?.[0],
 	);
 	const algorithmFilter = tableControlState.filterState.filterValues.algorithm;
+	const hasAlgorithmPackageLinks =
+		algorithmFilter?.some(
+			(algorithm) => getPackageLinksForAlgorithm(algorithm).length > 0,
+		) ?? false;
+	const showPurlAvailabilityMessage =
+		hasAlgorithmPackageLinks &&
+		getPackageUuidsForAlgorithms(algorithmFilter ?? []).size === 0;
 
 	const {
 		result: { data: packages, total: totalItemCount },
@@ -172,7 +183,13 @@ export const PackageSearchProvider: React.FunctionComponent<
 
 	return (
 		<PackageSearchContext.Provider
-			value={{ totalItemCount, isFetching, fetchError, tableControls }}
+			value={{
+				totalItemCount,
+				isFetching,
+				fetchError,
+				tableControls,
+				showPurlAvailabilityMessage: Boolean(showPurlAvailabilityMessage),
+			}}
 		>
 			{children}
 		</PackageSearchContext.Provider>
