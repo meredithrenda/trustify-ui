@@ -42,7 +42,7 @@ export const SbomsByPackage: React.FC<SbomsByPackageProps> = ({ purl }) => {
       {
         categoryKey: "",
         title: "Search",
-        placeholderText: "Search",
+        placeholderText: "Search SBOMs",
         type: FilterType.search,
       },
     ],

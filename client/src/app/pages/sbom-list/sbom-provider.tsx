@@ -79,7 +79,7 @@ export const SbomSearchProvider: React.FunctionComponent<ISbomProvider> = ({
       {
         categoryKey: FILTER_TEXT_CATEGORY_KEY,
         title: "Search",
-        placeholderText: "Search",
+        placeholderText: "Search SBOMs",
         type: FilterType.search,
       },
       {

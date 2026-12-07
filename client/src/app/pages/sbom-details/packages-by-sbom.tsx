@@ -79,7 +79,7 @@ export const PackagesBySbom: React.FC<PackagesProps> = ({ sbomId }) => {
 			{
 				categoryKey: FILTER_TEXT_CATEGORY_KEY,
 				title: "Search",
-				placeholderText: "Search",
+				placeholderText: "Search packages",
 				type: FilterType.search,
 			},
 			{

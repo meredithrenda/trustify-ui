@@ -97,6 +97,10 @@ export const NewProposalToolbar: React.FC<NewProposalToolbarProps> = ({
   const searchTypeLabel =
     PACKAGE_SEARCH_TYPE_OPTIONS.find((option) => option.value === searchType)
       ?.label ?? "Search";
+  const searchPrompt =
+    searchType === "text"
+      ? "Search packages"
+      : `Search by ${searchTypeLabel.toLowerCase()}`;
 
   const bulkLineCount = appliedBulkPurls
     .split(/\r?\n/)
@@ -207,8 +211,8 @@ export const NewProposalToolbar: React.FC<NewProposalToolbarProps> = ({
             </ToolbarItem>
           <ToolbarItem>
               <SearchInput
-                aria-label={`Search by ${searchTypeLabel}`}
-                placeholder={`Search by ${searchTypeLabel.toLowerCase()}…`}
+                aria-label={searchPrompt}
+                placeholder={`${searchPrompt}…`}
                 value={searchValue}
                 onChange={(_event, value) => {
                   onSearchValueChange(value);

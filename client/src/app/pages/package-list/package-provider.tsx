@@ -63,7 +63,7 @@ export const PackageSearchProvider: React.FunctionComponent<
 			{
 				categoryKey: FILTER_TEXT_CATEGORY_KEY,
 				title: "Search",
-				placeholderText: "Search",
+				placeholderText: "Search packages",
 				type: FilterType.search,
 			},
 			{

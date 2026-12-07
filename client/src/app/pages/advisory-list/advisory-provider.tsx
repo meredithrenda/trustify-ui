@@ -64,7 +64,7 @@ export const AdvisorySearchProvider: React.FunctionComponent<
       {
         categoryKey: FILTER_TEXT_CATEGORY_KEY,
         title: "Search",
-        placeholderText: "Search",
+        placeholderText: "Search advisories",
         type: FilterType.search,
       },
       {

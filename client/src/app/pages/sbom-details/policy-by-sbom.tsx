@@ -137,7 +137,7 @@ export const PolicyBySbom: React.FC<PolicyBySbomProps> = ({ sbomId }) => {
       {
         categoryKey: FILTER_TEXT_CATEGORY_KEY,
         title: "Search",
-        placeholderText: "Search",
+        placeholderText: "Search policies and rules",
         type: FilterType.search,
         matcher: (filter: string, item: SbomPolicyRunView) => {
           const query = filter.toLowerCase();
